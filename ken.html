@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kenneth Justine Debalocos — IT Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080a0f;
+      --bg2: #0d1117;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-hover: rgba(255,255,255,0.07);
+      --text: #e8e6e0;
+      --text-muted: #7a7870;
+      --text-dim: #4a4844;
+      --accent: #c8a96e;
+      --accent2: #7eb8c9;
+      --accent-glow: rgba(200, 169, 110, 0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom cursor ── */
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(200,169,110,0.4);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── Ambient glow ── */
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(120px);
+      z-index: 0;
+    }
+    .glow-orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+      top: -200px; right: -100px;
+    }
+    .glow-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(126,184,201,0.05) 0%, transparent 70%);
+      bottom: 10%; left: -100px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8,10,15,0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: padding 0.3s ease;
+    }
+    nav.scrolled { padding: 1rem 3rem; }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 4rem;
+      position: relative;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-name .italic { font-style: italic; color: var(--accent); }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.1s forwards;
+    }
+
+    .btn-glass {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text);
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-glass:hover {
+      background: var(--glass-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+    .btn-accent:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    /* ── Image card ── */
+    .hero-img-wrap {
+      position: relative;
+      opacity: 0;
+      animation: fadeIn 1s ease 0.8s forwards;
+    }
+    .hero-img-card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .hero-img-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(200,169,110,0.08) 0%,
+        transparent 50%,
+        rgba(126,184,201,0.05) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-img-card img {
+      width: 100%;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+      transition: filter 0.4s ease;
+    }
+    .hero-img-card:hover img { filter: grayscale(0%) contrast(1); }
+
+    .img-badge {
+      position: absolute;
+      bottom: 1.25rem; left: 1.25rem;
+      background: rgba(8,10,15,0.85);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 0.6rem 0.9rem;
+      z-index: 2;
+    }
+    .img-badge-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text);
+      display: block;
+    }
+    .img-badge-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .img-decor-1 {
+      position: absolute;
+      top: -12px; right: -12px;
+      width: 80px; height: 80px;
+      border-top: 1px solid var(--accent);
+      border-right: 1px solid var(--accent);
+      opacity: 0.4;
+    }
+    .img-decor-2 {
+      position: absolute;
+      bottom: -12px; left: -12px;
+      width: 80px; height: 80px;
+      border-bottom: 1px solid var(--accent2);
+      border-left: 1px solid var(--accent2);
+      opacity: 0.3;
+    }
+
+    /* ── Section base ── */
+    section { padding: 6rem 0; position: relative; }
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    /* ── Divider line ── */
+    .h-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-border) 30%, var(--glass-border) 70%, transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* ── About ── */
+    #about .about-text {
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--text-muted);
+    }
+    #about .about-text strong { color: var(--text); font-weight: 400; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+    }
+    .info-item {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--glass-border);
+      border-right: 1px solid var(--glass-border);
+    }
+    .info-item:nth-child(even) { border-right: none; }
+    .info-item:nth-last-child(-n+2) { border-bottom: none; }
+    .info-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+    }
+    .info-value {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* ── Skills ── */
+    .skill-group { margin-bottom: 2.5rem; }
+    .skill-group-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text-muted);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-glow);
+    }
+    .skill-tag.accent-tag {
+      border-color: rgba(200,169,110,0.3);
+      color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* ── Progress bars ── */
+    .prog-item { margin-bottom: 1.5rem; }
+    .prog-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .prog-name { font-size: 0.85rem; color: var(--text); }
+    .prog-pct {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+    .prog-track {
+      height: 2px;
+      background: var(--glass-border);
+      position: relative;
+      overflow: visible;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .prog-fill::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+    }
+
+    /* ── Education ── */
+    .edu-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 2px; height: 0;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      transition: height 0.4s ease;
+    }
+    .edu-card:hover { border-color: rgba(200,169,110,0.2); transform: translateX(4px); }
+    .edu-card:hover::before { height: 100%; }
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .edu-school {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .edu-course {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .edu-status {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent2);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .edu-status::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    /* ── Contact ── */
+    .contact-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .contact-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateY(-3px);
+    }
+    .contact-icon {
+      font-size: 1.4rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.2rem;
+    }
+    .contact-value { font-size: 0.9rem; color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--glass-border);
+      text-align: center;
+    }
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+    .footer-text span { color: var(--accent); }
+
+    /* ── Scroll indicator ── */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+    .scroll-indicator span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--accent), transparent);
+      animation: scrollLine 2s ease infinite;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── Mobile hamburger ── */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      padding: 0.4rem 0.6rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 70px; left: 0; right: 0;
+        background: rgba(8,10,15,0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--glass-border);
+        padding: 1rem 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { border-bottom: 1px solid var(--glass-border); }
+      .nav-links a { display: block; padding: 0.9rem 2rem; }
+      nav { padding: 1.25rem 1.5rem; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-item { border-right: none; }
+      .info-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--glass-border); }
+      .info-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Ambient -->
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">KJ<span>.</span></a>
+    <button class="nav-toggle" id="navToggle"><i class="bi bi-list"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7">
+          <div class="hero-tag">Available for Projects</div>
+          <h1 class="hero-name">
+            Kenneth<br>
+            <span class="italic">Justine</span><br>
+            Debalocos
+          </h1>
+          <p class="hero-subtitle">Information Technology Student</p>
+          <p class="hero-desc">
+            Based in Bunawan, Davao — currently pursuing a degree in Information Technology
+            at Davao del Norte State College since 2024. Passionate about building
+            clean, functional digital experiences.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="btn-glass">Explore <i class="bi bi-arrow-down-right"></i></a>
+            <a href="#contact" class="btn-glass btn-accent">Get in Touch</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-img-wrap">
+            <div class="img-decor-1"></div>
+            <div class="img-decor-2"></div>
+            <div class="hero-img-card">
+              <!--
+                ┌─────────────────────────────────────┐
+                │  Replace the src below with your    │
+                │  actual photo path, e.g.             │
+                │  src="assets/kenneth.jpg"            │
+                └─────────────────────────────────────┘
+              -->
+              <img
+                src="ken.jpg"
+                alt="Kenneth Justine Debalocos"
+              />
+              <div class="img-badge">
+                <span class="img-badge-name">Kenneth Justine</span>
+                <span class="img-badge-role">IT Student · DNSC '24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-6 reveal">
+          <div class="section-tag">01 — About</div>
+          <h2 class="section-title">A mind wired for <em>technology</em></h2>
+          <div class="h-line"></div>
+          <p class="about-text">
+            I'm <strong>Kenneth Justine Debalocos</strong>, an IT student from the vibrant city of
+            <strong>Bunawan, Davao</strong>. Currently in my second year at
+            <strong>Davao del Norte State College</strong>, I'm building a foundation in
+            Information Technology — learning to think logically, design thoughtfully,
+            and solve problems through code.
+          </p>
+          <br>
+          <p class="about-text">
+            I believe technology is more than tools — it's a language. My goal is to become
+            fluent in it, one project at a time.
+          </p>
+        </div>
+        <div class="col-lg-5 offset-lg-1 reveal">
+          <div class="section-tag">Details</div>
+          <div class="info-grid mt-3">
+            <div class="info-item">
+              <div class="info-label">Full Name</div>
+              <div class="info-value">Kenneth Justine Debalocos</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Location</div>
+              <div class="info-value">Bunawan, Davao</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">School</div>
+              <div class="info-value">DNSC</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Program</div>
+              <div class="info-value">B.S. Information Technology</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Started</div>
+              <div class="info-value">2024</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Status</div>
+              <div class="info-value">Currently Enrolled</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-5 reveal">
+          <div class="section-tag">02 — Skills</div>
+          <h2 class="section-title">Tools & <em>technologies</em></h2>
+          <div class="h-line"></div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.9;">
+            Building a technical toolkit through coursework, self-study,
+            and hands-on experimentation.
+          </p>
+          <br>
+          <div class="skill-group">
+            <div class="skill-group-label">Languages</div>
+            <div class="skill-tags">
+              <span class="skill-tag accent-tag">HTML5</span>
+              <span class="skill-tag accent-tag">CSS3</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Tools & Frameworks</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Bootstrap</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">MySQL</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Core Concepts</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Data Structures</span>
+              <span class="skill-tag">OOP</span>
+              <span class="skill-tag">UI/UX Basics</span>
+              <span class="skill-tag">Networking</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 offset-lg-1 reveal">
+          <div class="section-tag">Proficiency</div>
+          <br>
+          <div class="prog-item">
+            <div class="prog-header">
+              <span class="prog-name">HTML & CSS</span>
+              <span class="prog-pct">82%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" data-width="82"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header">
+              <span class="prog-name">JavaScript</span>
+              <span class="prog-pct">55%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" data-width="55"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header">
+              <span class="prog-name">Python</span>
+              <span class="prog-pct">60%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" data-width="60"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header">
+              <span class="prog-name">Java</span>
+              <span class="prog-pct">45%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" data-width="45"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header">
+              <span class="prog-name">SQL / Databases</span>
+              <span class="prog-pct">50%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" data-width="50"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header">
+              <span class="prog-name">UI/UX Design</span>
+              <span class="prog-pct">65%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" data-width="65"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 reveal">
+          <div class="section-tag">03 — Education</div>
+          <h2 class="section-title">Academic <em>journey</em></h2>
+          <div class="h-line mb-5"></div>
+        </div>
+      </div>
+      <div class="row gy-4">
+        <div class="col-lg-6 reveal">
+          <div class="edu-card h-100">
+            <div class="edu-year">2024 — Present</div>
+            <div class="edu-school">Davao del Norte State College</div>
+            <div class="edu-course">Bachelor of Science in Information Technology</div>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.8; margin-bottom:1rem;">
+              Enrolled at DNSC since 2024, diving deep into the fundamentals of
+              Information Technology — from programming and algorithms to database
+              management and systems design.
+            </p>
+            <div class="edu-status">Currently Enrolled</div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="edu-card h-100">
+            <div class="edu-year">Pre-College</div>
+            <div class="edu-school">Senior High School</div>
+            <div class="edu-course">Bunawan, Davao</div>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.8; margin-bottom:1rem;">
+              Completed secondary education in Bunawan, Davao — building the
+              analytical and foundational skills that would lead to a path in
+              Information Technology.
+            </p>
+            <div class="edu-status" style="--accent2:#c8a96e;">Completed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="row align-items-start gy-5">
+        <div class="col-lg-5 reveal">
+          <div class="section-tag">04 — Contact</div>
+          <h2 class="section-title">Let's <em>connect</em></h2>
+          <div class="h-line"></div>
+          <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.9;">
+            Whether it's a collaboration, project, or just a conversation about
+            technology — feel free to reach out.
+          </p>
+        </div>
+        <div class="col-lg-6 offset-lg-1 reveal">
+          <div class="d-flex flex-column gap-3">
+            <a href="mailto:Kdebalocos@gmail.com" class="contact-card">
+              <i class="bi bi-envelope contact-icon"></i>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">Kdebalocos@gmail.com</div>
+              </div>
+            </a>
+            <a href="#" class="contact-card">
+              <i class="bi bi-geo-alt contact-icon"></i>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Bunawan, Davao, Philippines</div>
+              </div>
+            </a>
+            <a href="#" class="contact-card">
+              <i class="bi bi-github contact-icon"></i>
+              <div>
+                <div class="contact-label">GitHub</div>
+                <div class="contact-value">github.com/kjdebalocos</div>
+              </div>
+            </a>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">
+        © 2025 <span>Kenneth Justine Debalocos</span> &nbsp;·&nbsp;
+        Bunawan, Davao &nbsp;·&nbsp; DNSC IT Student
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ── Cursor ──
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('a, button, .skill-tag').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '14px'; cursor.style.height = '14px';
+        ring.style.width = '48px'; ring.style.height = '48px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '8px'; cursor.style.height = '8px';
+        ring.style.width = '32px'; ring.style.height = '32px';
+      });
+    });
+
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── Mobile nav ──
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Animate progress bars inside this element
+          e.target.querySelectorAll('.prog-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    // ── Smooth scroll for nav ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
